@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Letter</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Caveat:wght@700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+background:
+radial-gradient(circle at top,#24103d,#0b0b0b 45%,black);
+
+font-family:Poppins,sans-serif;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+min-height:100vh;
+
+overflow:hidden;
+
+color:white;
+
+}
+
+#stars{
+
+position:fixed;
+
+width:100%;
+height:100%;
+
+left:0;
+top:0;
+
+z-index:-10;
+
+}
+
+.star{
+
+position:absolute;
+
+background:white;
+
+border-radius:50%;
+
+animation:twinkle 4s infinite alternate;
+
+}
+
+@keyframes twinkle{
+
+0%{
+
+opacity:.2;
+transform:scale(.6);
+
+}
+
+100%{
+
+opacity:1;
+transform:scale(1.4);
+
+}
+
+}
+
+.glow{
+
+position:absolute;
+
+width:500px;
+height:500px;
+
+background:#8d5eff;
+
+filter:blur(180px);
+
+opacity:.18;
+
+z-index:-5;
+
+}
+
+.paper{
+
+width:850px;
+
+background:white;
+
+color:#222;
+
+border-radius:25px;
+
+padding:70px;
+
+box-shadow:
+
+0 0 60px rgba(0,0,0,.4);
+
+animation:fade 1s;
+
+position:relative;
+
+}
+
+@keyframes fade{
+
+from{
+
+opacity:0;
+transform:translateY(40px);
+
+}
+
+to{
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+}
+
+h1{
+
+font-family:Caveat,cursive;
+
+font-size:62px;
+
+margin-bottom:30px;
+
+text-align:center;
+
+}
+
+#line{
+
+font-size:22px;
+
+line-height:2;
+
+min-height:280px;
+
+white-space:pre-wrap;
+
+}
+
+.next{
+
+margin-top:40px;
+
+display:block;
+
+margin-left:auto;
+
+padding:16px 55px;
+
+background:#9d69ff;
+
+color:white;
+
+border:none;
+
+border-radius:40px;
+
+font-size:18px;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+.next:hover{
+
+transform:scale(1.05);
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<div class="glow"></div>
+
+<div class="paper">
+
+    <h1>To You</h1>
+
+    <div id="line"></div>
+
+    <button
+        class="next"
+        onclick="location.href='page7.html'">
+        Next →
+    </button>
+
+</div>
+<script>
+
+const text = `Happy Birthday!
+
+I just wanted to make something that would stay with you longer than just one day.
+
+I hope this little website makes you smile.
+
+Thank you for being such an amazing person.
+
+I wish you endless happiness, good health,
+beautiful memories and lots of reasons to laugh.
+
+May every dream you have slowly become reality.
+
+Happy Birthday! ❤️`;
+
+const line = document.getElementById("line");
+
+let i = 0;
+
+function type(){
+
+    if(i < text.length){
+
+        line.innerHTML += text.charAt(i);
+
+        i++;
+
+        setTimeout(type,35);
+
+    }
+
+}
+
+type();
+// ---------- STARS ----------
+
+const stars=document.getElementById("stars");
+
+for(let i=0;i<220;i++){
+
+    const star=document.createElement("div");
+
+    star.className="star";
+
+    let size=Math.random()*3+1;
+
+    star.style.width=size+"px";
+    star.style.height=size+"px";
+
+    star.style.left=Math.random()*100+"%";
+    star.style.top=Math.random()*100+"%";
+
+    star.style.animationDelay=Math.random()*4+"s";
+
+    stars.appendChild(star);
+
+}
+// ---------- Glow follows mouse ----------
+
+const glow = document.querySelector(".glow");
+
+document.addEventListener("mousemove",(e)=>{
+
+    const x=(window.innerWidth/2-e.clientX)/35;
+    const y=(window.innerHeight/2-e.clientY)/35;
+
+    glow.style.transform=`translate(${x}px,${y}px)`;
+
+});
+
+// ---------- Paper animation ----------
+
+const paper=document.querySelector(".paper");
+
+paper.animate(
+
+[
+{
+transform:"translateY(25px)",
+opacity:0
+},
+{
+transform:"translateY(0px)",
+opacity:1
+}
+],
+
+{
+duration:1200,
+fill:"forwards",
+easing:"ease"
+}
+
+);
+
+// ---------- Floating paper ----------
+
+let angle=0;
+
+setInterval(()=>{
+
+angle+=0.02;
+
+paper.style.transform=`translateY(${Math.sin(angle)*4}px)`;
+
+},30);
+
+// ---------- Button hover ----------
+
+const next=document.querySelector(".next");
+
+next.addEventListener("mouseenter",()=>{
+
+next.style.boxShadow="0 0 40px rgba(160,110,255,.9)";
+next.style.transform="translateY(-4px) scale(1.05)";
+
+});
+
+next.addEventListener("mouseleave",()=>{
+
+next.style.boxShadow="none";
+next.style.transform="translateY(0) scale(1)";
+
+});
+</script>
+
+</body>
+
+</html>

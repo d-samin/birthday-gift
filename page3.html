@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+
+height:100vh;
+
+overflow:hidden;
+
+font-family:Poppins,sans-serif;
+
+background:
+radial-gradient(circle at top,#24103d,#090909 45%,black);
+
+display:flex;
+
+justify-content:center;
+align-items:center;
+
+color:white;
+
+position:relative;
+
+}
+
+/* ---------- STARS ---------- */
+
+#stars{
+
+position:absolute;
+
+width:100%;
+height:100%;
+
+overflow:hidden;
+
+left:0;
+top:0;
+
+z-index:-10;
+
+}
+
+.star{
+
+position:absolute;
+
+background:white;
+
+border-radius:50%;
+
+animation:twinkle 4s infinite alternate;
+
+}
+
+@keyframes twinkle{
+
+0%{
+
+opacity:.2;
+transform:scale(.5);
+
+}
+
+100%{
+
+opacity:1;
+transform:scale(1.5);
+
+}
+
+}
+
+/* ---------- Glow ---------- */
+
+.glow1{
+
+position:absolute;
+
+width:450px;
+height:450px;
+
+background:#8f5dff;
+
+filter:blur(170px);
+
+left:-150px;
+top:-150px;
+
+opacity:.18;
+
+z-index:-5;
+
+}
+
+.glow2{
+
+position:absolute;
+
+width:450px;
+height:450px;
+
+background:#9c6dff;
+
+filter:blur(170px);
+
+right:-150px;
+bottom:-150px;
+
+opacity:.18;
+
+z-index:-5;
+
+}
+
+/* ---------- Main ---------- */
+
+.container{
+
+width:1200px;
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+padding:50px;
+
+}
+
+/* ---------- Images ---------- */
+
+.photo{
+
+width:280px;
+
+height:430px;
+
+border-radius:30px;
+
+overflow:hidden;
+
+background:rgba(255,255,255,.08);
+
+backdrop-filter:blur(10px);
+
+border:1px solid rgba(255,255,255,.15);
+
+box-shadow:
+
+0 0 30px rgba(173,120,255,.25);
+
+animation:float 4s ease-in-out infinite;
+
+transition:.4s;
+
+}
+
+.photo:hover{
+
+transform:scale(1.03);
+
+}
+
+.photo img{
+
+width:100%;
+height:100%;
+
+object-fit:cover;
+
+}
+
+.leftPhoto{
+
+transform:rotate(-5deg);
+
+}
+
+.rightPhoto{
+
+transform:rotate(5deg);
+
+}
+
+@keyframes float{
+
+0%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(-12px);
+
+}
+
+100%{
+
+transform:translateY(0);
+
+}
+
+}
+
+/* ---------- Center ---------- */
+
+.center{
+
+text-align:center;
+
+max-width:500px;
+
+animation:fade 1.4s;
+
+}
+
+@keyframes fade{
+
+from{
+
+opacity:0;
+
+transform:translateY(40px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+.subtitle{
+
+letter-spacing:6px;
+
+font-size:17px;
+
+color:#e4d4ff;
+
+margin-bottom:15px;
+
+text-transform:uppercase;
+
+}
+.title{
+
+font-family:"Great Vibes",cursive;
+
+font-size:100px;
+
+color:white;
+
+text-shadow:
+0 0 15px #c49cff,
+0 0 35px #a86dff,
+0 0 60px #8e4dff;
+
+margin-bottom:20px;
+
+animation:glowText 2s infinite alternate;
+
+}
+
+@keyframes glowText{
+
+from{
+
+text-shadow:
+0 0 10px #b883ff,
+0 0 25px #9a63ff;
+
+}
+
+to{
+
+text-shadow:
+0 0 20px white,
+0 0 40px #caa7ff,
+0 0 80px #8d5eff;
+
+}
+
+}
+
+.description{
+
+font-size:20px;
+
+line-height:1.8;
+
+color:#eeeeee;
+
+margin-bottom:40px;
+
+}
+
+.startBtn{
+
+padding:18px 70px;
+
+border:none;
+
+border-radius:50px;
+
+font-size:22px;
+
+font-weight:600;
+
+cursor:pointer;
+
+background:linear-gradient(135deg,#b57dff,#8d5eff);
+
+color:white;
+
+transition:.35s;
+
+box-shadow:
+0 0 20px rgba(181,125,255,.5);
+
+}
+
+.startBtn:hover{
+
+transform:translateY(-5px) scale(1.04);
+
+box-shadow:
+0 0 40px rgba(181,125,255,.8);
+
+}
+
+.arrows{
+
+margin-top:45px;
+
+font-size:34px;
+
+letter-spacing:18px;
+
+color:#caa6ff;
+
+animation:bounce 1.5s infinite;
+
+}
+
+@keyframes bounce{
+
+0%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(10px);
+
+}
+
+100%{
+
+transform:translateY(0);
+
+}
+
+}
+
+/* Sparkles */
+
+.sparkle{
+
+position:absolute;
+
+font-size:22px;
+
+color:#ffffff;
+
+opacity:.8;
+
+animation:spark 3s infinite;
+
+pointer-events:none;
+
+}
+
+@keyframes spark{
+
+0%{
+
+opacity:.2;
+
+transform:
+translateY(0)
+scale(.6)
+rotate(0deg);
+
+}
+
+50%{
+
+opacity:1;
+
+transform:
+translateY(-12px)
+scale(1.2)
+rotate(180deg);
+
+}
+
+100%{
+
+opacity:.2;
+
+transform:
+translateY(0)
+scale(.6)
+rotate(360deg);
+
+}
+
+}
+
+/* Responsive */
+
+@media(max-width:1000px){
+
+.container{
+
+flex-direction:column;
+
+gap:30px;
+
+}
+
+.photo{
+
+width:230px;
+
+height:340px;
+
+}
+
+.title{
+
+font-size:72px;
+
+}
+
+.description{
+
+font-size:18px;
+
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<div class="glow1"></div>
+<div class="glow2"></div>
+
+<!-- Декоративные звездочки -->
+<div class="sparkle" style="left:18%;top:18%;">✦</div>
+<div class="sparkle" style="left:74%;top:20%;animation-delay:.8s;">✧</div>
+<div class="sparkle" style="left:82%;top:72%;animation-delay:1.5s;">✦</div>
+<div class="sparkle" style="left:20%;top:75%;animation-delay:2s;">✧</div>
+
+<div class="container">
+
+    <!-- Левое фото -->
+    <div class="photo leftPhoto">
+        <img src="images/jk1.jpg" alt="">
+    </div>
+
+    <!-- Центр -->
+    <div class="center">
+
+        <div class="subtitle">
+            FOR THE BEST PERSON
+        </div>
+
+        <h1 class="title">
+            Happy Birthday!
+        </h1>
+
+        <div class="description">
+            I prepared something small for you.<br>
+            I hope this little surprise will make you smile today.
+        </div>
+
+        <button class="startBtn"
+        onclick="location.href='page4.html'">
+
+            Start
+
+        </button>
+
+        <div class="arrows">
+            ↓ ↓ ↓
+        </div>
+
+    </div>
+
+    <!-- Правое фото -->
+    <div class="photo rightPhoto">
+        <img src="images/jk2.jpg" alt="">
+    </div>
+
+</div>
+
+<script>
+
+// ---------- STARS ----------
+
+const stars=document.getElementById("stars");
+
+for(let i=0;i<220;i++){
+
+let star=document.createElement("div");
+
+star.className="star";
+
+let size=Math.random()*3+1;
+
+star.style.width=size+"px";
+star.style.height=size+"px";
+
+star.style.left=Math.random()*100+"%";
+star.style.top=Math.random()*100+"%";
+
+star.style.animationDelay=Math.random()*5+"s";
+
+stars.appendChild(star);
+
+}
+
+// ---------- PARALLAX ----------
+
+document.addEventListener("mousemove",(e)=>{
+
+const x=(window.innerWidth/2-e.clientX)/45;
+const y=(window.innerHeight/2-e.clientY)/45;
+
+document.querySelector(".glow1").style.transform=
+`translate(${x}px,${y}px)`;
+
+document.querySelector(".glow2").style.transform=
+`translate(${-x}px,${-y}px)`;
+
+});
+
+// ---------- BUTTON RIPPLE ----------
+
+const btn=document.querySelector(".startBtn");
+
+btn.addEventListener("mouseenter",()=>{
+
+btn.style.letterSpacing="2px";
+
+});
+
+btn.addEventListener("mouseleave",()=>{
+
+btn.style.letterSpacing="0";
+
+});
+
+</script>
+
+</body>
+
+</html>

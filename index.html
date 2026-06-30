@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Warning</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+height:100vh;
+overflow:hidden;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+background:
+radial-gradient(circle at top,#26133b 0%,#080808 45%,#000 100%);
+
+font-family:Poppins,sans-serif;
+color:white;
+
+}
+
+/* ---------- Stars ---------- */
+
+.stars{
+position:fixed;
+width:100%;
+height:100%;
+overflow:hidden;
+z-index:-5;
+}
+
+.star{
+
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+border-radius:50%;
+opacity:.7;
+animation:twinkle 3s infinite alternate;
+
+}
+
+@keyframes twinkle{
+
+0%{
+opacity:.1;
+transform:scale(.7);
+}
+
+100%{
+opacity:1;
+transform:scale(1.5);
+}
+
+}
+
+.container{
+
+width:1200px;
+height:650px;
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+padding:70px;
+
+}
+
+/* ---------- Left ---------- */
+
+.left{
+
+width:45%;
+
+animation:leftFade 1.2s ease;
+
+}
+
+@keyframes leftFade{
+
+from{
+
+opacity:0;
+transform:translateX(-80px);
+
+}
+
+to{
+
+opacity:1;
+transform:translateX(0);
+
+}
+
+}
+
+.warning{
+
+font-family:"Playfair Display";
+font-size:88px;
+color:#b88cff;
+
+margin-bottom:25px;
+
+text-shadow:0 0 20px #8f5dff;
+
+}
+
+.text{
+
+font-size:23px;
+line-height:1.8;
+color:#e9e9e9;
+
+}
+
+ul{
+
+margin-top:18px;
+margin-left:25px;
+font-size:20px;
+
+}
+
+li{
+
+margin:12px 0;
+
+}
+
+button{
+
+margin-top:45px;
+
+padding:18px 55px;
+
+font-size:20px;
+
+border:none;
+cursor:pointer;
+
+border-radius:12px;
+
+background:#b68cff;
+color:white;
+
+transition:.35s;
+
+box-shadow:0 0 25px rgba(182,140,255,.4);
+
+}
+
+button:hover{
+
+transform:translateY(-4px);
+
+background:#d1a9ff;
+
+box-shadow:0 0 35px #b98cff;
+
+}
+
+/* ---------- Right ---------- */
+
+.right{
+
+width:42%;
+
+display:flex;
+justify-content:center;
+
+animation:rightFade 1.2s ease;
+
+}
+
+@keyframes rightFade{
+
+from{
+
+opacity:0;
+transform:translateX(70px);
+
+}
+
+to{
+
+opacity:1;
+transform:translateX(0);
+
+}
+
+}
+
+.card{
+
+width:360px;
+
+background:rgba(255,255,255,.05);
+
+border:1px solid rgba(255,255,255,.1);
+
+backdrop-filter:blur(12px);
+
+border-radius:25px;
+
+padding:20px;
+
+text-align:center;
+
+box-shadow:
+0 0 40px rgba(180,130,255,.15);
+
+transition:.4s;
+
+}
+
+.card:hover{
+
+transform:translateY(-10px);
+
+}
+
+.card img{
+
+width:100%;
+
+border-radius:18px;
+
+}
+
+.note{
+
+margin-top:18px;
+
+font-size:33px;
+
+font-family:cursive;
+
+line-height:1.3;
+
+}
+
+.glow{
+
+position:absolute;
+
+width:450px;
+height:450px;
+
+background:#8d59ff;
+
+filter:blur(160px);
+
+opacity:.18;
+
+right:60px;
+
+top:60px;
+
+z-index:-4;
+
+}
+
+@media(max-width:900px){
+
+.container{
+
+flex-direction:column;
+height:auto;
+padding:30px;
+
+}
+
+.left,.right{
+
+width:100%;
+text-align:center;
+
+}
+
+.warning{
+
+font-size:65px;
+
+}
+
+.card{
+
+margin-top:40px;
+
+}
+
+ul{
+
+list-style:none;
+margin-left:0;
+
+}
+
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="glow"></div>
+
+<div class="container">
+
+<div class="left">
+
+<h1 class="warning">Warning</h1>
+
+<div class="text">
+
+Этот сайт может вызвать:
+
+<ul>
+
+<li>желание улыбаться</li>
+
+<li>ностальгию</li>
+
+<li>приступы счастья</li>
+
+</ul>
+
+</div>
+
+<button onclick="location.href='page3.html'">
+Продолжить на свой страх и риск
+</button>
+
+</div>
+
+<div class="right">
+
+<div class="card">
+
+<!-- ВСТАВЬ СВОЮ КАРТИНКУ -->
+<img src="images/jungkook-warning.png">
+
+<div class="note">
+
+Я тебя<br>
+предупредила
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const stars=document.getElementById("stars");
+
+for(let i=0;i<180;i++){
+
+const star=document.createElement("div");
+
+star.className="star";
+
+star.style.left=Math.random()*100+"%";
+star.style.top=Math.random()*100+"%";
+
+star.style.animationDelay=Math.random()*4+"s";
+
+star.style.opacity=Math.random();
+
+star.style.width=star.style.height=Math.random()*3+1+"px";
+
+stars.appendChild(star);
+
+}
+
+</script>
+
+</body>
+</html>

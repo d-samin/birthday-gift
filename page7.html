@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Memories</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Caveat:wght@700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+
+margin:0;
+padding:0;
+box-sizing:border-box;
+
+}
+
+body{
+
+background:
+radial-gradient(circle at top,#24103d,#090909 45%,black);
+
+overflow:hidden;
+
+font-family:Poppins,sans-serif;
+
+color:white;
+
+height:100vh;
+
+position:relative;
+
+}
+
+/* ---------- STARS ---------- */
+
+#stars{
+
+position:absolute;
+
+width:100%;
+height:100%;
+
+left:0;
+top:0;
+
+z-index:-20;
+
+}
+
+.star{
+
+position:absolute;
+
+background:white;
+
+border-radius:50%;
+
+animation:twinkle 4s infinite alternate;
+
+}
+
+@keyframes twinkle{
+
+0%{
+
+opacity:.2;
+transform:scale(.5);
+
+}
+
+100%{
+
+opacity:1;
+transform:scale(1.5);
+
+}
+
+}
+
+/* ---------- Glow ---------- */
+
+.glow{
+
+position:absolute;
+
+width:550px;
+height:550px;
+
+background:#8d5eff;
+
+filter:blur(180px);
+
+opacity:.18;
+
+left:-120px;
+top:-120px;
+
+z-index:-10;
+
+}
+
+.title{
+
+text-align:center;
+
+margin-top:40px;
+
+font-size:72px;
+
+font-family:Caveat,cursive;
+
+text-shadow:
+
+0 0 20px #b47dff,
+0 0 45px #8f5dff;
+
+}
+
+.subtitle{
+
+text-align:center;
+
+opacity:.8;
+
+margin-top:10px;
+
+letter-spacing:3px;
+
+margin-bottom:50px;
+
+}
+/* ---------- Gallery ---------- */
+
+.gallery{
+
+width:1200px;
+
+margin:0 auto;
+
+display:grid;
+
+grid-template-columns:repeat(3,1fr);
+
+grid-template-rows:repeat(2,260px);
+
+gap:40px;
+
+justify-items:center;
+
+align-items:center;
+
+}
+
+/* ---------- Polaroid ---------- */
+
+.polaroid{
+
+position:relative;
+
+width:250px;
+
+background:white;
+
+padding:15px 15px 65px;
+
+border-radius:8px;
+
+box-shadow:
+0 18px 35px rgba(0,0,0,.45);
+
+transition:.4s;
+
+cursor:pointer;
+
+animation:float 6s ease-in-out infinite;
+
+}
+
+.polaroid:hover{
+
+transform:
+translateY(-15px)
+scale(1.05);
+
+z-index:10;
+
+box-shadow:
+0 25px 50px rgba(170,120,255,.45);
+
+}
+
+.polaroid img{
+
+width:100%;
+
+height:230px;
+
+object-fit:cover;
+
+display:block;
+
+border-radius:3px;
+
+}
+
+/* ---------- Tape ---------- */
+
+.polaroid::before{
+
+content:"";
+
+position:absolute;
+
+width:95px;
+height:28px;
+
+background:#e7dcc5;
+
+opacity:.9;
+
+top:-12px;
+
+left:50%;
+
+transform:
+translateX(-50%)
+rotate(-4deg);
+
+border-radius:4px;
+
+box-shadow:
+0 2px 5px rgba(0,0,0,.15);
+
+}
+
+/* ---------- Signature ---------- */
+
+.caption{
+
+font-family:"Caveat",cursive;
+
+font-size:30px;
+
+color:#444;
+
+margin-top:18px;
+
+text-align:center;
+
+}
+
+/* ---------- Floating ---------- */
+
+@keyframes float{
+
+0%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(-8px);
+
+}
+
+100%{
+
+transform:translateY(0);
+
+}
+
+}
+</style>
+
+</head>
+
+<body>
+
+<div id="stars"></div>
+<div class="glow"></div>
+
+<h1 class="title">Memories</h1>
+
+<p class="subtitle">
+Every picture tells a little story ✨
+</p>
+
+<div class="gallery">
+
+    <!-- PHOTO 1 -->
+    <div class="polaroid"
+         style="transform:rotate(-8deg);">
+
+        <img src="images/jk8.jpg">
+
+        <div class="caption">
+            Зарождение HackSpark
+        </div>
+
+    </div>
+
+    <!-- PHOTO 2 -->
+
+    <div class="polaroid"
+         style="transform:rotate(5deg);margin-top:40px;">
+
+        <img src="images/jk9.jpg">
+
+        <div class="caption">
+            Қызыл аттестат құтты болсын брат!
+        </div>
+
+    </div>
+
+    <!-- PHOTO 3 -->
+
+    <div class="polaroid"
+         style="transform:rotate(-3deg);">
+
+        <img src="images/jk10.jpg">
+
+        <div class="caption">
+            Be happy!
+        </div>
+
+    </div>
+
+    <!-- PHOTO 4 -->
+
+    <div class="polaroid"
+         style="transform:rotate(7deg);margin-left:70px;">
+
+        <img src="images/jk11.jpg">
+
+        <div class="caption">
+            Щенок, который однажды потерялся
+        </div>
+
+    </div>
+
+    <!-- PHOTO 5 -->
+
+    <div class="polaroid"
+         style="transform:rotate(-6deg);margin-right:60px;">
+
+        <img src="images/jk12.jpg">
+
+        <div class="caption">
+            Ну это база
+        </div>
+
+    </div>
+
+</div>
+
+<div
+style="
+text-align:center;
+margin-top:60px;
+">
+
+<button
+id="nextBtn"
+onclick="location.href='page8.html'"
+style="
+padding:18px 55px;
+font-size:20px;
+border:none;
+border-radius:50px;
+background:#a36dff;
+color:white;
+cursor:pointer;
+transition:.3s;
+box-shadow:0 0 25px rgba(170,120,255,.5);
+">
+
+Finish →
+
+</button>
+
+</div>
+
+<!-- декоративные звездочки -->
+
+<div style="position:absolute;left:8%;top:12%;font-size:30px;">✦</div>
+<div style="position:absolute;left:90%;top:18%;font-size:24px;">✧</div>
+<div style="position:absolute;left:12%;top:82%;font-size:28px;">♡</div>
+<div style="position:absolute;left:88%;top:80%;font-size:26px;">✦</div>
+<div style="position:absolute;left:48%;top:14%;font-size:20px;">♡</div>
+
+<script>
+
+// =========================
+// STAR GENERATOR
+// =========================
+
+const stars = document.getElementById("stars");
+
+for(let i=0;i<250;i++){
+
+    const star=document.createElement("div");
+
+    star.className="star";
+
+    const size=Math.random()*2.8+1;
+
+    star.style.width=size+"px";
+    star.style.height=size+"px";
+
+    star.style.left=Math.random()*100+"%";
+    star.style.top=Math.random()*100+"%";
+
+    star.style.opacity=Math.random();
+
+    star.style.animationDelay=Math.random()*5+"s";
+
+    stars.appendChild(star);
+
+}
+
+// =========================
+// GLOW PARALLAX
+// =========================
+
+const glow=document.querySelector(".glow");
+
+document.addEventListener("mousemove",(e)=>{
+
+    const x=(window.innerWidth/2-e.clientX)/28;
+    const y=(window.innerHeight/2-e.clientY)/28;
+
+    glow.style.transform=
+    `translate(${x}px,${y}px)`;
+
+});
+
+// =========================
+// RANDOM FLOATING
+// =========================
+
+document.querySelectorAll(".polaroid").forEach((photo,index)=>{
+
+    photo.animate(
+
+    [
+
+    {
+        transform:photo.style.transform+
+        " translateY(0px)"
+    },
+
+    {
+        transform:photo.style.transform+
+        " translateY(-10px)"
+    },
+
+    {
+        transform:photo.style.transform+
+        " translateY(0px)"
+    }
+
+    ],
+
+    {
+
+    duration:4200+index*350,
+
+    iterations:Infinity,
+
+    easing:"ease-in-out"
+
+    });
+
+});
+
+</script>
+
+</body>
+
+</html>
